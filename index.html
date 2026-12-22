@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BioSpatial Computational Lab studies forest biomass, spatial prediction and climate ecology through field observations and Earth observation.">
+  <meta name="theme-color" content="#f8f8f2">
+  <title>BioSpatial Computational Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="wrap mast">
+    <a class="brand" href="#top" aria-label="BioSpatial home">
+      <svg aria-hidden="true" viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 29 22 5l18 24M6 35l16-21 16 21M11 39l11-15 11 15M22 25v16"/>
+        <circle cx="35" cy="8" r="4" stroke="none" fill="#c17b30"/>
+      </svg>
+      BioSpatial
+    </a>
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#publication">Publication</a>
+      <a href="#contact" class="contact-link">Contact <span aria-hidden="true">↘</span></a>
+    </nav>
+  </header>
+  <main id="content">
+    <section class="wrap hero" aria-labelledby="name">
+      <div>
+        <p class="label lead">Independent research group</p>
+        <h1 id="name">BioSpatial <em>Computational Lab</em></h1>
+      </div>
+      <div class="intro">
+        <p>We study forests from the ground and from above. We combine field measurements, airborne laser scans and satellite imagery to estimate biomass and understand where models fall short.</p>
+        <a class="ink" href="#benchmarks">Explore the benchmarks <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <figure class="wrap panorama">
+      <img src="canopy.png" width="1920" height="340" alt="Illustrated forest ridges at sunrise give way to individual trees drawn as clouds of laser returns.">
+      <figcaption><span><b>Fig. 01</b> &nbsp; From forest canopy to point cloud</span><span>Conceptual illustration</span></figcaption>
+    </figure>
+    <section class="wrap research" id="research" aria-labelledby="areas">
+      <p class="label">Research</p>
+      <h2 id="areas">How do we read a forest?</h2>
+      <div class="topics">
+        <article>
+          <svg viewBox="0 0 64 48" aria-hidden="true">
+            <path d="M6 42h52M21 42V24M9 35l12-18 12 18H9ZM42 42V18M32 24l10-16 16 25H36"/>
+            <path class="accent" d="M10 4h16m-8 0v7m-4-7L5 19M22 4l6 9"/>
+          </svg>
+          <h3>Forest carbon stocks</h3>
+          <p>Optical signals can saturate in dense canopies. LiDAR adds height information, but a field plot, a laser footprint and a satellite pixel each cover different ground. We study how aligning them affects biomass estimates.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 64 48" aria-hidden="true">
+            <path d="M11 4h40v40H11zM11 17h40M11 31h40M24 4v40M38 4v40"/>
+            <path fill="currentColor" d="M24 17h14v14H24z"/>
+            <path class="accent" d="M17 10h1m26 14h1m-28 13h1m26 0h1" stroke-width="4"/>
+          </svg>
+          <h3>Spatial validation</h3>
+          <p>Nearby plots often share soils, weather and forest structure. With spatial autocorrelation, similar plots can appear in both training and test sets. Holding out whole blocks helps us see how predictions change with distance.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 64 48" aria-hidden="true">
+            <path d="M5 42h54M5 34c9 0 10-26 19-26s9 23 17 23S50 15 59 15M5 23c10 0 10 15 18 15s13-27 20-27 10 12 16 12" />
+            <circle class="accent" cx="43" cy="11" r="4" fill="currentColor"/>
+          </svg>
+          <h3>Climate ecology</h3>
+          <p>How do forests respond to heat and changes in water availability? We are interested in using environmental time series to separate seasonal rhythms from longer changes in canopy condition.</p>
+        </article>
+      </div>
+    </section>
+    <section class="bench" id="benchmarks" aria-labelledby="bench-title">
+      <div class="wrap">
+        <p class="label">Published benchmarks &nbsp; / &nbsp; Aboveground biomass</p>
+        <h2 id="bench-title">Where do predictions fall short?</h2>
+        <div class="results">
+          <div>
+            <p class="standfirst">On the random holdout, stacking lowered RMSE from 24.58 to 22.37 t/ha compared with random forest. Error was higher in the high-biomass subset.</p>
+            <p>On those 19 plots, stacking reduced average underestimation from 13.56 to 5.49 t/ha. The 95% bootstrap interval for stacking bias was wide (−17.83 to +6.71 t/ha). Across all 69 test plots, stacking had a larger positive bias.</p>
+          </div>
+          <div>
+            <table>
+              <caption>Stacked ensemble <span>Lower RMSE is better</span></caption>
+              <thead><tr><th scope="col">Evaluation</th><th scope="col">R²</th><th scope="col">RMSE <small>(t/ha)</small></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Random holdout <small>69 test plots</small></th><td>0.79</td><td>22.37</td></tr>
+                <tr><th scope="row">High biomass <small>19 of 69 plots, reference &gt; 80 t/ha</small></th><td>0.28</td><td>27.45</td></tr>
+                <tr><th scope="row">Spatial block CV <small>12 km blocks, pooled predictions</small></th><td>0.72</td><td>25.67</td></tr>
+              </tbody>
+            </table>
+            <p class="note">R² is the coefficient of determination. RMSE is root mean squared error in tonnes per hectare. Each R² depends on the variation in its own reference set.</p>
+          </div>
+        </div>
+        <details open>
+          <summary>Computation and limits</summary>
+          <p>Stacking combines out-of-fold predictions from random forest, XGBoost and support vector regression using ridge regression. Refitting the base models inside each validation fold multiplies the number of model fits.</p>
+          <p>The spatial check reused selected predictors and tuning settings. It tests sensitivity to spatial grouping within the study sample. Transfer to new forests remains an open question. Biomass is a stock, and estimating a carbon sink requires evidence of change over time.</p>
+        </details>
+        <p class="source">Values adapted from <a href="#publication">Liao et al. (2026), §3.3</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      </div>
+    </section>
+    <section class="wrap split" id="publication" aria-labelledby="pub-title">
+      <div><h2 class="label" id="pub-title">Selected publication</h2><p class="journal"><i>Forests</i> &nbsp; 17 (8), 920 · 2026</p></div>
+      <article>
+        <h3><a href="https://www.mdpi.com/1999-4907/17/8/920">An Interpretable Machine Learning Framework for Forest Biomass Estimation: Stacking Ensemble Architectures and Uncertainty Quantification</a></h3>
+        <p><strong>Jiecheng Liao</strong>, Yin Ren, Shudi Zuo, Xuejing Wu, Birhanie Alemayehu &amp; Xin Liu</p>
+        <a class="ink" href="https://doi.org/10.3390/f17080920">DOI 10.3390/f17080920 <span aria-hidden="true">↗</span></a>
+      </article>
+    </section>
+    <section class="wrap split resources" id="resources" aria-labelledby="resources-title">
+      <h2 class="label" id="resources-title">Research links</h2>
+      <ul>
+        <li><a href="https://github.com/williamwilde-creator"><span>Jiecheng Liao</span> Academic profile <i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://github.com/williamwilde-creator/williamwilde-creator"><span>Research portfolio</span> GitHub repository <i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://github.com/scikit-learn/scikit-learn"><span>scikit-learn</span> Open-source modelling library <i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://github.com/williamwilde-creator/biospatial-lab.github.io"><span>Lab website</span> Source on GitHub <i aria-hidden="true">↗</i></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <h2 class="label">Contact</h2>
+      <a class="email" href="mailto:jcliao@biospatial-lab.org">jcliao@biospatial-lab.org <span aria-hidden="true">↗</span></a>
+      <div class="end"><span>BioSpatial Computational Lab</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>
